@@ -20,7 +20,24 @@ Benchmarks tell you which model is accurate. Nothing tells you which model your 
 
 **When code and weights differ, the weights govern what you can ship.** A permissive repo license grants you nothing about the pretrained checkpoint — that's the single most common licensing mistake in production CV.
 
+## Quick answer: closed-source product, what do I pick?
+
+The tables below have the detail. This is the thirty-second version, drawn from the same verdicts.
+
+| You need | Safe picks (✅) | Watch out for |
+|---|---|---|
+| Object detection | RF-DETR Nano–Large, RT-DETR, D-FINE, YOLOX, Detectron2 | Ultralytics YOLO is AGPL (buy the commercial license or open your service); YOLOv7 and YOLO-World are GPL; RF-DETR XL/2XL are proprietary |
+| Open-vocabulary detection | Grounding DINO, OWLv2 | YOLO-World (GPL) |
+| Segmentation | SAM, SAM 2, MobileSAM | FastSAM (AGPL repo, AGPL dependency) |
+| Face detection and recognition | dlib (per-model notes), serengil RetinaFace / DeepFace wrappers with permissive backends | InsightFace's default weights are non-commercial even though the code is MIT; AdaFace checkpoints were trained on research-term data |
+| Depth | Depth Anything V2 **Small** | Base, Large and Giant are CC-BY-NC |
+| Vision-language | Qwen3-VL, GLM-4.6V, Florence-2, InternVL, Moondream, SmolVLM | Qwen2.5-VL-3B is research-terms; PaliGemma is under Gemma terms, not an OSI license; LLaVA inherits its base LLM's terms |
+| OCR | PaddleOCR, EasyOCR, docTR, Tesseract | Surya's weights need the revenue check |
+| Tracking | ByteTrack, BoT-SORT, Norfair, supervision | — |
+
 *Verified column:* **2026-08-04** = checked against the linked primary source on that date. **†** = long-stable, widely documented license; the link is authoritative, but re-verify before shipping.
+
+*Last code-license audit:* **2026-12-26** — the repository license of every GitHub-linked row was re-read through the GitHub API (38 rows). Two corrections came out of it, FastSAM and Surya, both marked in their rows. Weights terms are checked by hand against the model cards, on the date shown in each row.
 
 ## Object detection
 
@@ -56,7 +73,7 @@ Benchmarks tell you which model is accurate. Nothing tells you which model your 
 | SAM | Apache-2.0 | Apache-2.0 | ✅ | | [facebookresearch/segment-anything](https://github.com/facebookresearch/segment-anything) | † |
 | SAM 2 | Apache-2.0 | Apache-2.0 | ✅ | | [facebookresearch/sam2](https://github.com/facebookresearch/sam2) | 2026-08-04 |
 | MobileSAM | Apache-2.0 | Apache-2.0 | ✅ | | [ChaoningZhang/MobileSAM](https://github.com/ChaoningZhang/MobileSAM/blob/master/LICENSE) | 2026-08-04 |
-| FastSAM | Apache-2.0 | Apache-2.0 | ⚠️ | Repo is Apache but it **imports the AGPL `ultralytics` package at runtime** — your dependency chain inherits the AGPL question | [CASIA-LMC-Lab/FastSAM](https://github.com/CASIA-LMC-Lab/FastSAM) | 2026-08-04 |
+| FastSAM | AGPL-3.0 | No separate weights license; the repo's AGPL terms apply | ⚠️ | The repo's LICENSE file has been AGPL-3.0 since November 2023 (commit "Update LICENSE to AGPL-3.0 to align with YOLOv8"); an earlier version of this table said Apache-2.0 — corrected. It also **imports the AGPL `ultralytics` package at runtime**, so the AGPL question arrives twice | [CASIA-LMC-Lab/FastSAM](https://github.com/CASIA-LMC-Lab/FastSAM/blob/main/LICENSE) | 2026-12-26 |
 | Depth Anything V2 | Apache-2.0 | **Small: Apache-2.0 · Base/Large/Giant: CC-BY-NC-4.0** | ⚠️ | The textbook per-size split — only the 25M-param Small checkpoint is commercially usable | [DepthAnything/Depth-Anything-V2](https://github.com/DepthAnything/Depth-Anything-V2) | 2026-08-04 |
 | DINOv2 | Apache-2.0 | Apache-2.0 | ✅ | Relicensed from CC-BY-NC in 2023 — older docs still say non-commercial | [facebookresearch/dinov2](https://github.com/facebookresearch/dinov2) | † |
 
@@ -71,6 +88,8 @@ Benchmarks tell you which model is accurate. Nothing tells you which model your 
 | PaliGemma | Gemma Terms of Use | Gemma Terms of Use | ⚠️ | Commercial use allowed, subject to Google's prohibited-use policy — not an OSI license | [google/paligemma](https://ai.google.dev/gemma/terms) | † |
 | Moondream | Apache-2.0 | Apache-2.0 | ✅ | | [vikhyat/moondream](https://github.com/vikhyat/moondream) | † |
 | SmolVLM | Apache-2.0 | Apache-2.0 | ✅ | | [HuggingFaceTB](https://huggingface.co/HuggingFaceTB) | † |
+| Qwen3-VL (2B · 8B · 30B-A3B) | Apache-2.0 | Apache-2.0 | ✅ | The whole family ships Apache-2.0 — no per-size split this time, unlike Qwen2.5-VL. Verified on the 2B, 8B and 30B-A3B Instruct cards; check any other size you pick | [Qwen/Qwen3-VL-8B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) | 2026-12-26 |
+| GLM-4.6V / GLM-4.6V-Flash | MIT | MIT | ✅ | Both the full model and the small Flash variant carry MIT on their model cards | [zai-org/GLM-4.6V-Flash](https://huggingface.co/zai-org/GLM-4.6V-Flash) | 2026-12-26 |
 
 ## OCR
 
@@ -80,7 +99,7 @@ Benchmarks tell you which model is accurate. Nothing tells you which model your 
 | EasyOCR | Apache-2.0 | Apache-2.0 | ✅ | | [JaidedAI/EasyOCR](https://github.com/JaidedAI/EasyOCR) | † |
 | Tesseract | Apache-2.0 | Apache-2.0 | ✅ | | [tesseract-ocr/tesseract](https://github.com/tesseract-ocr/tesseract) | † |
 | docTR | Apache-2.0 | Apache-2.0 | ✅ | | [mindee/doctr](https://github.com/mindee/doctr) | † |
-| Surya | See notes | Modified AI Pubs OpenRAIL-M | ⚠️ | Weights free below ~US$2M revenue/funding, paid above; code license has differed across versions — read both [LICENSE](https://github.com/datalab-to/surya/blob/master/LICENSE) and [MODEL_LICENSE](https://github.com/datalab-to/surya/blob/master/MODEL_LICENSE) | [datalab-to/surya](https://github.com/datalab-to/surya) | 2026-08-04 |
+| Surya | Apache-2.0 | Modified AI Pubs OpenRAIL-M | ⚠️ | Code (repo and the `surya-ocr` package) is Apache-2.0; the **weights** are free below ~US$2M revenue/funding and paid above — the README's License section lists each part. Read [LICENSE](https://github.com/datalab-to/surya/blob/master/LICENSE) and the model terms | [datalab-to/surya](https://github.com/datalab-to/surya#license) | 2026-12-26 |
 
 ## Tracking & utilities
 
@@ -100,6 +119,8 @@ Benchmarks tell you which model is accurate. Nothing tells you which model your 
 - **DINOv2 weights went CC-BY-NC → Apache-2.0** (2023) — the rare change in the *permissive* direction; older blog posts still warn it's non-commercial.
 - **RF-DETR split at 1.4.0** (2026) — XL/2XL detection models moved to the separate `rf-detr_plus` repo under proprietary PML 1.0; Nano–Large remain Apache-2.0 ([issue #592](https://github.com/roboflow/rf-detr/issues/592)).
 - **Qwen's trajectory** — Qwen2.5-VL-32B shipped Apache-2.0 (2025) where 72B had a custom license, and newer Qwen releases have leaned further permissive; per-size checks still required.
+- **FastSAM's repository went AGPL-3.0 in November 2023** ("to align with YOLOv8"); this registry listed it as Apache-2.0 until December 2026. The runtime dependency on `ultralytics` is AGPL too.
+- **Surya's code settled on Apache-2.0** with the OpenRAIL-M terms kept on the weights only (README License section, 2026).
 - **SIFT's patent expired** (2020) — it moved from `opencv_contrib` non-free into core OpenCV; a decade of "you can't use SIFT commercially" advice went stale overnight.
 
 ## Contributing
