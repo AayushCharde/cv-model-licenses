@@ -20,7 +20,24 @@ Benchmarks tell you which model is accurate. Nothing tells you which model your 
 
 **When code and weights differ, the weights govern what you can ship.** A permissive repo license grants you nothing about the pretrained checkpoint — that's the single most common licensing mistake in production CV.
 
+## Quick answer: closed-source product, what do I pick?
+
+The tables below have the detail. This is the thirty-second version, drawn from the same verdicts.
+
+| You need | Safe picks (✅) | Watch out for |
+|---|---|---|
+| Object detection | RF-DETR Nano–Large, RT-DETR, D-FINE, YOLOX, Detectron2 | Ultralytics YOLO is AGPL (buy the commercial license or open your service); YOLOv7 and YOLO-World are GPL; RF-DETR XL/2XL are proprietary |
+| Open-vocabulary detection | Grounding DINO, OWLv2 | YOLO-World (GPL) |
+| Segmentation | SAM, SAM 2, MobileSAM | FastSAM (AGPL repo, AGPL dependency) |
+| Face detection and recognition | dlib (per-model notes), serengil RetinaFace / DeepFace wrappers with permissive backends | InsightFace's default weights are non-commercial even though the code is MIT; AdaFace checkpoints were trained on research-term data |
+| Depth | Depth Anything V2 **Small** | Base, Large and Giant are CC-BY-NC |
+| Vision-language | Qwen3-VL, GLM-4.6V, Florence-2, InternVL, Moondream, SmolVLM | Qwen2.5-VL-3B is research-terms; PaliGemma is under Gemma terms, not an OSI license; LLaVA inherits its base LLM's terms |
+| OCR | PaddleOCR, EasyOCR, docTR, Tesseract | Surya's weights need the revenue check |
+| Tracking | ByteTrack, BoT-SORT, Norfair, supervision | — |
+
 *Verified column:* **2026-08-04** = checked against the linked primary source on that date. **†** = long-stable, widely documented license; the link is authoritative, but re-verify before shipping.
+
+*Last code-license audit:* **2026-12-26** — the repository license of every GitHub-linked row was re-read through the GitHub API (38 rows). Two corrections came out of it, FastSAM and Surya, both marked in their rows. Weights terms are checked by hand against the model cards, on the date shown in each row.
 
 ## Object detection
 
