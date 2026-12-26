@@ -71,6 +71,8 @@ Benchmarks tell you which model is accurate. Nothing tells you which model your 
 | PaliGemma | Gemma Terms of Use | Gemma Terms of Use | ⚠️ | Commercial use allowed, subject to Google's prohibited-use policy — not an OSI license | [google/paligemma](https://ai.google.dev/gemma/terms) | † |
 | Moondream | Apache-2.0 | Apache-2.0 | ✅ | | [vikhyat/moondream](https://github.com/vikhyat/moondream) | † |
 | SmolVLM | Apache-2.0 | Apache-2.0 | ✅ | | [HuggingFaceTB](https://huggingface.co/HuggingFaceTB) | † |
+| Qwen3-VL (2B · 8B · 30B-A3B) | Apache-2.0 | Apache-2.0 | ✅ | The whole family ships Apache-2.0 — no per-size split this time, unlike Qwen2.5-VL. Verified on the 2B, 8B and 30B-A3B Instruct cards; check any other size you pick | [Qwen/Qwen3-VL-8B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) | 2026-12-26 |
+| GLM-4.6V / GLM-4.6V-Flash | MIT | MIT | ✅ | Both the full model and the small Flash variant carry MIT on their model cards | [zai-org/GLM-4.6V-Flash](https://huggingface.co/zai-org/GLM-4.6V-Flash) | 2026-12-26 |
 
 ## OCR
 
