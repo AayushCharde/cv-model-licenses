@@ -56,7 +56,7 @@ Benchmarks tell you which model is accurate. Nothing tells you which model your 
 | SAM | Apache-2.0 | Apache-2.0 | ✅ | | [facebookresearch/segment-anything](https://github.com/facebookresearch/segment-anything) | † |
 | SAM 2 | Apache-2.0 | Apache-2.0 | ✅ | | [facebookresearch/sam2](https://github.com/facebookresearch/sam2) | 2026-08-04 |
 | MobileSAM | Apache-2.0 | Apache-2.0 | ✅ | | [ChaoningZhang/MobileSAM](https://github.com/ChaoningZhang/MobileSAM/blob/master/LICENSE) | 2026-08-04 |
-| FastSAM | Apache-2.0 | Apache-2.0 | ⚠️ | Repo is Apache but it **imports the AGPL `ultralytics` package at runtime** — your dependency chain inherits the AGPL question | [CASIA-LMC-Lab/FastSAM](https://github.com/CASIA-LMC-Lab/FastSAM) | 2026-08-04 |
+| FastSAM | AGPL-3.0 | No separate weights license; the repo's AGPL terms apply | ⚠️ | The repo's LICENSE file has been AGPL-3.0 since November 2023 (commit "Update LICENSE to AGPL-3.0 to align with YOLOv8"); an earlier version of this table said Apache-2.0 — corrected. It also **imports the AGPL `ultralytics` package at runtime**, so the AGPL question arrives twice | [CASIA-LMC-Lab/FastSAM](https://github.com/CASIA-LMC-Lab/FastSAM/blob/main/LICENSE) | 2026-12-26 |
 | Depth Anything V2 | Apache-2.0 | **Small: Apache-2.0 · Base/Large/Giant: CC-BY-NC-4.0** | ⚠️ | The textbook per-size split — only the 25M-param Small checkpoint is commercially usable | [DepthAnything/Depth-Anything-V2](https://github.com/DepthAnything/Depth-Anything-V2) | 2026-08-04 |
 | DINOv2 | Apache-2.0 | Apache-2.0 | ✅ | Relicensed from CC-BY-NC in 2023 — older docs still say non-commercial | [facebookresearch/dinov2](https://github.com/facebookresearch/dinov2) | † |
 
@@ -80,7 +80,7 @@ Benchmarks tell you which model is accurate. Nothing tells you which model your 
 | EasyOCR | Apache-2.0 | Apache-2.0 | ✅ | | [JaidedAI/EasyOCR](https://github.com/JaidedAI/EasyOCR) | † |
 | Tesseract | Apache-2.0 | Apache-2.0 | ✅ | | [tesseract-ocr/tesseract](https://github.com/tesseract-ocr/tesseract) | † |
 | docTR | Apache-2.0 | Apache-2.0 | ✅ | | [mindee/doctr](https://github.com/mindee/doctr) | † |
-| Surya | See notes | Modified AI Pubs OpenRAIL-M | ⚠️ | Weights free below ~US$2M revenue/funding, paid above; code license has differed across versions — read both [LICENSE](https://github.com/datalab-to/surya/blob/master/LICENSE) and [MODEL_LICENSE](https://github.com/datalab-to/surya/blob/master/MODEL_LICENSE) | [datalab-to/surya](https://github.com/datalab-to/surya) | 2026-08-04 |
+| Surya | Apache-2.0 | Modified AI Pubs OpenRAIL-M | ⚠️ | Code (repo and the `surya-ocr` package) is Apache-2.0; the **weights** are free below ~US$2M revenue/funding and paid above — the README's License section lists each part. Read [LICENSE](https://github.com/datalab-to/surya/blob/master/LICENSE) and the model terms | [datalab-to/surya](https://github.com/datalab-to/surya#license) | 2026-12-26 |
 
 ## Tracking & utilities
 
@@ -100,6 +100,8 @@ Benchmarks tell you which model is accurate. Nothing tells you which model your 
 - **DINOv2 weights went CC-BY-NC → Apache-2.0** (2023) — the rare change in the *permissive* direction; older blog posts still warn it's non-commercial.
 - **RF-DETR split at 1.4.0** (2026) — XL/2XL detection models moved to the separate `rf-detr_plus` repo under proprietary PML 1.0; Nano–Large remain Apache-2.0 ([issue #592](https://github.com/roboflow/rf-detr/issues/592)).
 - **Qwen's trajectory** — Qwen2.5-VL-32B shipped Apache-2.0 (2025) where 72B had a custom license, and newer Qwen releases have leaned further permissive; per-size checks still required.
+- **FastSAM's repository went AGPL-3.0 in November 2023** ("to align with YOLOv8"); this registry listed it as Apache-2.0 until December 2026. The runtime dependency on `ultralytics` is AGPL too.
+- **Surya's code settled on Apache-2.0** with the OpenRAIL-M terms kept on the weights only (README License section, 2026).
 - **SIFT's patent expired** (2020) — it moved from `opencv_contrib` non-free into core OpenCV; a decade of "you can't use SIFT commercially" advice went stale overnight.
 
 ## Contributing
