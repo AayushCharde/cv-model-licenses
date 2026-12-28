@@ -44,7 +44,7 @@ The tables below have the detail. This is the thirty-second version, drawn from 
 | Face detection and recognition | dlib (per-model notes), serengil RetinaFace / DeepFace wrappers with permissive backends | InsightFace's default weights are non-commercial even though the code is MIT; AdaFace checkpoints were trained on research-term data |
 | Depth | Depth Anything V2 **Small** | Base, Large and Giant are CC-BY-NC |
 | Vision-language | Qwen3-VL, GLM-4.6V, Florence-2, InternVL, Moondream, SmolVLM | Qwen2.5-VL-3B is research-terms; PaliGemma is under Gemma terms, not an OSI license; LLaVA inherits its base LLM's terms |
-| OCR | PaddleOCR, EasyOCR, docTR, Tesseract | Surya's weights need the revenue check |
+| OCR | PaddleOCR, EasyOCR, docTR, Tesseract | Surya's weights are free only under US$5M funding or revenue |
 | Tracking | ByteTrack, BoT-SORT, Norfair, supervision | — |
 
 *Verified column:* **2026-08-04** = checked against the linked primary source on that date. **†** = long-stable, widely documented license; the link is authoritative, but re-verify before shipping.
@@ -113,7 +113,7 @@ The tables below have the detail. This is the thirty-second version, drawn from 
 | EasyOCR | Apache-2.0 | Apache-2.0 | unknown — README and model hub give downloads only; nothing states what the shipped recognition weights were trained on | ✅ |  | [JaidedAI/EasyOCR](https://github.com/JaidedAI/EasyOCR) | † |
 | Tesseract | Apache-2.0 | Apache-2.0 | partial — LSTM models are font-rendered synthetic text from Google's langdata (Apache-2.0), ~400k lines over ~4,500 fonts for Latin; text corpora and font licences not listed | ✅ |  | [tesseract-ocr/tesseract](https://github.com/tesseract-ocr/tesseract) | † |
 | docTR | Apache-2.0 | Apache-2.0 | unknown — docs name FUNSD and CORD as evaluation sets and give the vocabulary, but not the training data of the pretrained weights | ✅ |  | [mindee/doctr](https://github.com/mindee/doctr) | † |
-| Surya | Apache-2.0 | Modified AI Pubs OpenRAIL-M | unknown — README says only "trained on diverse document images" | ⚠️ | Code (repo and the `surya-ocr` package) is Apache-2.0; the **weights** are free below ~US$2M revenue/funding and paid above — the README's License section lists each part. Read [LICENSE](https://github.com/datalab-to/surya/blob/master/LICENSE) and the model terms | [datalab-to/surya](https://github.com/datalab-to/surya#license) | 2026-12-26 |
+| Surya | Apache-2.0 | Modified AI Pubs OpenRAIL-M | unknown — README says only "trained on diverse document images" | ⚠️ | Code (repo and the `surya-ocr` package) is Apache-2.0; the **weights** are free for research, personal use and startups under US$5M in funding or revenue, not for use that competes with the Datalab API, and paid above that — the README's License section lists each part. An earlier version of this table said US$2M — corrected Read [LICENSE](https://github.com/datalab-to/surya/blob/master/LICENSE) and the model terms | [datalab-to/surya](https://github.com/datalab-to/surya#license) | 2026-12-28 |
 
 ## Tracking & utilities
 
