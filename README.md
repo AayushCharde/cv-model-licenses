@@ -26,7 +26,7 @@ The tables below have the detail. This is the thirty-second version, drawn from 
 
 | You need | Safe picks (✅) | Watch out for |
 |---|---|---|
-| Object detection | RF-DETR Nano–Large, RT-DETR, D-FINE, YOLOX, Detectron2 | Ultralytics YOLO is AGPL (buy the commercial license or open your service); YOLOv7 and YOLO-World are GPL; RF-DETR XL/2XL are proprietary |
+| Object detection | RF-DETR Nano–Large, RT-DETR, D-FINE, YOLOX | Ultralytics YOLO is AGPL (buy the commercial license or open your service); YOLOv7 and YOLO-World are GPL; RF-DETR XL/2XL are proprietary; Detectron2's zoo weights are CC BY-SA 3.0, so fine-tunes inherit share-alike |
 | Open-vocabulary detection | Grounding DINO, OWLv2 | YOLO-World (GPL) |
 | Segmentation | SAM, SAM 2, MobileSAM | FastSAM (AGPL repo, AGPL dependency) |
 | Face detection and recognition | dlib (per-model notes), serengil RetinaFace / DeepFace wrappers with permissive backends | InsightFace's default weights are non-commercial even though the code is MIT; AdaFace checkpoints were trained on research-term data |
@@ -50,7 +50,7 @@ The tables below have the detail. This is the thirty-second version, drawn from 
 | YOLOX | Apache-2.0 | Apache-2.0 | ✅ | The permissive YOLO of its generation | [Megvii-BaseDetection/YOLOX](https://github.com/Megvii-BaseDetection/YOLOX) | † |
 | YOLOv7 | GPL-3.0 | GPL-3.0 | ⚠️ | GPL, not AGPL — no network clause, but distributing a binary that links it triggers copyleft | [WongKinYiu/yolov7](https://github.com/WongKinYiu/yolov7) | † |
 | YOLO-NAS (SuperGradients) | Apache-2.0 | Custom Deci terms | ⚠️ | Weights carry a bespoke license, and SuperGradients is effectively unmaintained since Deci's NVIDIA acquisition — read the weights terms yourself | [Deci-AI/super-gradients](https://github.com/Deci-AI/super-gradients) | † |
-| Detectron2 | Apache-2.0 | Apache-2.0 | ✅ | | [facebookresearch/detectron2](https://github.com/facebookresearch/detectron2) | † |
+| Detectron2 | Apache-2.0 | **CC BY-SA 3.0** (model zoo) | ⚠️ | The code is Apache-2.0, but the model zoo page licenses every downloadable checkpoint under CC BY-SA 3.0: commercial use is allowed with attribution, and weights fine-tuned from them must be shared under the same terms. An earlier version of this table said Apache-2.0 — corrected | [facebookresearch/detectron2](https://github.com/facebookresearch/detectron2), [MODEL_ZOO.md § License](https://github.com/facebookresearch/detectron2/blob/main/MODEL_ZOO.md#license) | 2026-12-28 |
 | MMDetection | Apache-2.0 | Apache-2.0 | ✅ | Individual configs reproduce papers — check exotic ones | [open-mmlab/mmdetection](https://github.com/open-mmlab/mmdetection) | † |
 | YOLO-World (open-vocab) | GPL-3.0 | GPL-3.0 | ⚠️ | Commercial license available from authors | [AILab-CVC/YOLO-World](https://github.com/AILab-CVC/YOLO-World/blob/master/LICENSE) | 2026-08-04 |
 | Grounding DINO (open-vocab) | Apache-2.0 | Apache-2.0 | ✅ | | [IDEA-Research/GroundingDINO](https://github.com/IDEA-Research/GroundingDINO) | † |
@@ -120,6 +120,7 @@ The tables below have the detail. This is the thirty-second version, drawn from 
 - **RF-DETR split at 1.4.0** (2026) — XL/2XL detection models moved to the separate `rf-detr_plus` repo under proprietary PML 1.0; Nano–Large remain Apache-2.0 ([issue #592](https://github.com/roboflow/rf-detr/issues/592)).
 - **Qwen's trajectory** — Qwen2.5-VL-32B shipped Apache-2.0 (2025) where 72B had a custom license, and newer Qwen releases have leaned further permissive; per-size checks still required.
 - **FastSAM's repository went AGPL-3.0 in November 2023** ("to align with YOLOv8"); this registry listed it as Apache-2.0 until December 2026. The runtime dependency on `ultralytics` is AGPL too.
+- **Detectron2's model zoo has always been CC BY-SA 3.0**, stated in the zoo's License section, while the code is Apache-2.0; this registry listed the weights as Apache-2.0 until December 2026.
 - **Surya's code settled on Apache-2.0** with the OpenRAIL-M terms kept on the weights only (README License section, 2026).
 - **SIFT's patent expired** (2020) — it moved from `opencv_contrib` non-free into core OpenCV; a decade of "you can't use SIFT commercially" advice went stale overnight.
 
