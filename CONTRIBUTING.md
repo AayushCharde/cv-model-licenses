@@ -6,8 +6,9 @@ Corrections and additions are very welcome — licensing changes quietly and oft
 
 1. **Cite the primary source.** Every claim must link to the license file, model card, or official announcement it comes from — not a blog post or a Reddit thread. If the code and the weights differ, cite both.
 2. **Quote the restrictive clause** in the PR description when the verdict is ⚠️ or ❌ (e.g. the non-commercial line in a model card), so review doesn't require re-deriving your reading.
-3. **Date it.** Update the `Last verified` date for any row you touch.
-4. One model/family per PR where practical — keeps review and blame history clean.
+3. **Fill the Training data column from the official source only.** Use `documented`, `partial` or `unknown` as defined in the README key, name the datasets the model card or paper actually lists, and say where the terms of those datasets are restrictive (research-only, non-commercial, withdrawn). A dataset you remember from a blog post does not count — if the official source is silent, the value is `unknown`.
+4. **Date it.** Update the `Verified` date for any row you touch.
+5. One model/family per PR where practical — keeps review and blame history clean.
 
 ## What's in scope
 
@@ -20,3 +21,5 @@ Vision and vision-language models people actually deploy: detection, face recogn
 - ❌ — non-commercial or research-only terms on the code or the weights
 
 When code and weights differ, **the weights govern what you can ship** — that's the whole reason this registry exists.
+
+Training data is a third axis, not a verdict: a permissive weights license does not change what the data behind it was licensed for, and `documented` can mean "documented as research-only". Record what is known and let the reader judge.
